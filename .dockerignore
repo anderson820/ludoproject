@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+.env
+.git
+.gitignore
+Include/
+Lib/
+Scripts/
+logs/
+pyvenv.cfg
+final_test.py
+test.py
+lightllm_test.py
+__pycache__/

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "aiat-server": {
+      "type": "streamableHttp",
+      "url": "https://blueprintmcp.aistechnolabs.pro/mcp"
+    }
+  }
+}

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ludo Arena</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <p class="eyebrow">Browser Game</p>
+        <h1>Ludo Arena</h1>
+        <p class="muted">Create a room, join with up to four players, roll, move, and race home.</p>
+      </div>
+
+      <section class="panel">
+        <h2>Create Game</h2>
+        <label class="field">
+          <span>Your name</span>
+          <input id="createPlayerName" type="text" maxlength="24" placeholder="Host player name">
+        </label>
+        <label class="field">
+          <span>Number of players</span>
+          <select id="desiredPlayers">
+            <option value="2">2 Players</option>
+            <option value="3">3 Players</option>
+            <option value="4">4 Players</option>
+          </select>
+        </label>
+        <div class="actions">
+          <button id="createGameBtn" class="primary">Create Game</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Join Game</h2>
+        <label class="field">
+          <span>Your name</span>
+          <input id="joinPlayerName" type="text" maxlength="24" placeholder="Joining player name">
+        </label>
+        <div class="actions">
+          <button id="joinGameBtn">Join Selected Game</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Games</h2>
+        <div class="actions compact">
+          <button id="refreshGamesBtn">Refresh</button>
+        </div>
+        <div id="gamesList" class="games-list"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Turn Controls</h2>
+        <label class="field">
+          <span>Active player</span>
+          <select id="playerSelect"></select>
+        </label>
+        <div class="actions">
+          <button id="rollBtn" class="primary">Roll Dice</button>
+        </div>
+        <div id="diceCard" class="dice-card">
+          <div class="dice-value" id="diceValue">-</div>
+          <div class="muted" id="diceHint">Roll to begin your turn.</div>
+        </div>
+        <div id="moveButtons" class="move-buttons"></div>
+      </section>
+
+      <section class="panel">
+        <h2>AI Coach</h2>
+        <div id="coachStatus" class="coach-status muted">Select a player to see coaching access.</div>
+        <div class="actions">
+          <button id="coachToggleBtn" class="primary">Coach On</button>
+          <button id="coachSuggestBtn">Suggest Move</button>
+          <button id="coachAnalyzeBtn">Analyze Last Move</button>
+        </div>
+        <div id="coachBox" class="coach-box">Coaching tips for a player's first three matches will appear here.</div>
+      </section>
+    </aside>
+
+    <main class="main">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Playable Build</p>
+          <h2 id="gameTitle">No game selected</h2>
+        </div>
+        <div class="status-strip">
+          <span id="gameStatus" class="pill">Waiting</span>
+          <span id="turnLabel" class="pill subtle">Turn: -</span>
+        </div>
+      </section>
+
+      <section class="board-and-feed">
+        <div class="board-card">
+          <div id="board" class="board">
+            <div class="center-badge">Ludo</div>
+          </div>
+          <div id="coachOverlay" class="coach-overlay hidden">
+            <div class="coach-overlay-label">Live Coach</div>
+            <div id="coachOverlayText" class="coach-overlay-text"></div>
+          </div>
+        </div>
+
+        <div class="feed-card">
+          <h3>Match Feed</h3>
+          <div id="commentaryFeed" class="commentary-feed"></div>
+          <div id="playersPanel" class="players-panel"></div>
+          <div id="messageBox" class="message-box">Create or join a game to start.</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
